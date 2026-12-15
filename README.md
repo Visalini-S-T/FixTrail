@@ -152,6 +152,7 @@ FixTrail/
 │   │   ├── errorRoutes.js
 │   │   └── fixRoutes.js
 │   ├── tests/
+        auth.test.js
 │   │   └── fingerprint.test.js
 │   ├── utils/
 │   │   ├── fingerprint.js
@@ -232,16 +233,49 @@ Authorization: Bearer <JWT>
 
 The API is mounted in `server/server.js`; route definitions are in `server/routes/`. Protected error and solution operations check that the requested records belong to the authenticated user. Helpful feedback currently increments on each request; it does not prevent repeat votes.
 
+
 ## Testing and quality checks
 
-From `client/`, run the available frontend checks:
+### Backend automated tests
+
+The backend uses Jest and Supertest for automated testing.
+
+Run the backend tests from the `server/` directory:
+
+```bash
+npm test
+```
+
+The current automated test suite includes:
+
+**Authentication tests (`auth.test.js`):**
+- Verify the API welcome endpoint.
+- Reject requests without an authentication token.
+- Reject invalid authentication tokens.
+
+**Fingerprint tests (`fingerprint.test.js`):**
+- Verify SHA-256 fingerprint generation.
+- Verify consistent fingerprints for identical errors.
+- Verify different fingerprints for different errors.
+- Verify timestamp normalization.
+- Verify whitespace normalization.
+- Reject empty error logs.
+
+**Latest test result:** 9 tests passed across 2 test suites.
+
+### Frontend quality checks
+
+From `client/`, run:
 
 ```bash
 npm run build
 npm run lint
 ```
 
-The backend currently has no implemented automated test suite: `server/tests/fingerprint.test.js` is empty, and the `test` script in `server/package.json` is a placeholder that exits with an error. For a basic manual check, start both applications, register and log in, submit an error, open its details, add a solution with steps, and mark the solution helpful.
+### Manual application testing
+
+The application was also manually checked for registration, login, error submission, duplicate detection, dashboard statistics, solution submission, helpful feedback, and data persistence.
+
 
 ## Future improvements
 

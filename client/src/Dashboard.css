@@ -1,0 +1,117 @@
+.error-history-filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.6fr) repeat(3, minmax(145px, 1fr));
+  align-items: end;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.error-search-field,
+.error-filter-field {
+  min-width: 0;
+  color: #475569;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 650;
+  text-align: left;
+}
+
+.error-search-field {
+  display: flex;
+  height: 42px;
+  align-items: center;
+  gap: 9px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid #d5dce7;
+  border-radius: 9px;
+  background: #fff;
+  color: #64748b;
+}
+
+.error-search-field:focus-within,
+.error-filter-field select:focus-visible {
+  border-color: #3b82f6;
+  outline: 3px solid #dbeafe;
+}
+
+.error-search-field input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #1e293b;
+  font: 13px Inter, system-ui, sans-serif;
+}
+
+.error-search-field input::placeholder {
+  color: #94a3b8;
+}
+
+.error-filter-field {
+  display: grid;
+  gap: 6px;
+}
+
+.error-filter-field select {
+  width: 100%;
+  height: 42px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border: 1px solid #d5dce7;
+  border-radius: 9px;
+  background: #fff;
+  color: #1e293b;
+  font: 13px Inter, system-ui, sans-serif;
+}
+
+.error-history-empty {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+  color: #64748b;
+  font: 14px/1.5 Inter, system-ui, sans-serif;
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .error-history-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .error-search-field {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .error-history-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .error-search-field {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 360px) {
+  .error-history-filters {
+    grid-template-columns: 1fr;
+  }
+}

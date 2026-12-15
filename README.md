@@ -27,6 +27,79 @@ Developers often spend time diagnosing the same errors repeatedly, while useful 
 - **JWT** for API authentication and **bcryptjs** for password hashing.
 - **Axios** for frontend API requests.
 
+
+## Application Architecture
+
+FixTrail follows a client-server architecture using the MERN stack.
+
+```mermaid
+flowchart TD
+    A[User] --> B[React Frontend]
+    B --> C[Login / Register]
+    B --> D[Dashboard]
+    D --> E[Express REST API]
+    E --> F[Authentication Middleware]
+    F --> G[Controllers]
+    G --> H[Error Normalization]
+    H --> I[SHA-256 Fingerprinting]
+    G --> J[MongoDB Database]
+    J --> K[Users Collection]
+    J --> L[Errors Collection]
+    J --> M[Fixes Collection]
+    G --> B
+```
+
+**Architecture workflow:**
+1. Users interact with the React frontend.
+2. The frontend sends HTTP requests to the Express backend.
+3. Authentication middleware verifies protected requests using JWT.
+4. Controllers process error logs, solutions and feedback.
+5. Error logs are normalized and fingerprinted using SHA-256 to identify duplicates.
+6. MongoDB stores user accounts, errors and solutions.
+7. The backend returns results to the frontend for display.
+
+
+
+## Application Screenshots
+
+The following screenshots demonstrate the main features and user interface of FixTrail.
+
+### 1. Login Page
+![FixTrail Login](screenshots/Login.png)
+
+### 2. Dashboard
+![FixTrail Dashboard](screenshots/dashboard.png)
+
+### 3. Error History and Search Filters
+![Error History](<screenshots/error history.png>)
+
+### 4. Error Details
+![Error Details](<screenshots/error details1.png>)
+
+### 5. Solutions and Helpful Feedback
+![Solutions and Helpful Feedback](<screenshots/error details2.png>)
+
+
+## AI Development Experience – CodeZero
+
+CodeZero AI IDE by Frigga Labs was used during the development of FixTrail to assist with code understanding, feature planning, implementation, and project documentation.
+
+I used CodeZero to review the existing project structure, plan improvements, and implement selected features. I reviewed and approved the proposed changes before applying them and tested the implemented features in the application.
+
+### Specific Development Tasks Completed Using CodeZero
+
+1. **Error Details View:** Used CodeZero to implement a dedicated error details page that displays error information, saved solutions, resolution steps, and helpful feedback.
+
+2. **Dashboard Search and Filters:** Used CodeZero to add case-insensitive error title search and combined filters for status, severity, and category.
+
+3. **Project README Documentation:** Used CodeZero to create project documentation covering the overview, features, technologies, project structure, setup instructions, and API endpoints.
+
+### Experience with AI-Assisted Development
+
+Using CodeZero helped me understand how AI-assisted development can support feature planning, code implementation, and documentation. I reviewed the generated changes, tested the functionality, and verified the results as part of the development process.
+
+
+
 ## Project structure
 
 ```text
